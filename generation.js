@@ -7,20 +7,41 @@ async function generate(){
     let station3 = "";
     let station4 = "";
     let station5 = "";
-
-    if (document.getElementById("DLR").value != "NoDLR"){
-        Object.assign(tubeZones, DLRZones);
-        Object.assign(tubeLines, DLRLines);
-    };
     
-    if (document.getElementById("OG").value != "NoOG"){
-        Object.assign(tubeZones, OGZones);
-        Object.assign(tubeLines, OGLines);
-    };
     
-    if (document.getElementById("EL").value == true){
-        Object.assign(tubeZones, ELZones);
-        Object.assign(tubeLines, ELLines);
+    if (document.getElementById("Xmas").checked == false){
+        if (document.getElementById("DLR").value != "NoDLR"){
+            Object.assign(tubeZones, DLRZones);
+            Object.assign(tubeLines, DLRLines);
+        };
+    
+        if (document.getElementById("OG").value != "NoOG"){
+            Object.assign(tubeZones, OGZones);
+            Object.assign(tubeLines, OGLines);
+        };
+        
+        if (document.getElementById("EL").checked == true){
+            Object.assign(tubeZones, ElZones);
+            Object.assign(tubeLines, ElLines);
+        };
+    } else {
+        tubeZones = ChristmasTubeZones;
+        tubeLines = ChristmasTubeLines;
+        
+        if (document.getElementById("DLR").value != "NoDLR"){
+            Object.assign(tubeZones, ChristmasDLRZones);
+            Object.assign(tubeLines, ChristmasDLRLines);
+        };
+    
+        if (document.getElementById("OG").value != "NoOG"){
+            Object.assign(tubeZones, ChristmasOGZones);
+            Object.assign(tubeLines, ChristmasOGLines);
+        };
+        
+        if (document.getElementById("EL").checked == true){
+            Object.assign(tubeZones, ChristmasELZones);
+            Object.assign(tubeLines, ChristmasELLines);
+        };        
     };
 
 
@@ -120,6 +141,7 @@ async function generate(){
 
 
 }
+
 function zone1(stationList, start, end){
     let station = stationList[Math.floor(Math.random()*stationList.length)];
         
@@ -250,7 +272,7 @@ async function loading(stationList,ms,id, station){
 
 
 
-const tubeZones = {"Acton Town" : 3,
+var tubeZones = {"Acton Town" : 3,
 "Aldgate": 1,
 "Aldgate East" : 1,
 "Alperton" : 4,
@@ -277,7 +299,7 @@ const tubeZones = {"Acton Town" : 3,
 "Borough" : 1,
 "Boston Manor" : 4,
 "Bounds Green" : 4,
-"Bow Road" : 1,
+"Bow Road" : 2,
 "Brent Cross" : 3,
 "Brixton" : 2,
 "Bromley-By-Bow" : 3,
@@ -521,7 +543,7 @@ const tubeZones = {"Acton Town" : 3,
 "Nine Elms" : 1,
 };
 
-const tubeLines = {"Acton Town" : ["D","P"],
+var tubeLines = {"Acton Town" : ["D","P"],
 "Aldgate": ["M","Ci"],
 "Aldgate East" : ["H", "D"],
 "Alperton" : ["P"],
@@ -1086,4 +1108,325 @@ const OGLines = { "Romford": ["Lib", "E"],
     "Wood Street": ["We"],
     "Highams Park": ["We"],
     "Chingford": ["We"]
+};
+
+const ChristmasTubeZones = {
+    "Angel": 1,
+    "Jingle Bellsize Park": 2,
+    "JesEuston": 1,
+    "Oh Little Town of Bethnal Green":2,
+    "Silent Knightsbridge": 1,
+    "We Three King's Cross St Pancras": 1,
+    "Stockingswell": 2,
+    "Wreathrow Terminals 2 & 3" : 6,
+    "Wreathrow Terminal 4": 6,
+    "Wreathrow Terminal 5": 6,
+    "Southwarking in the Air": 2,
+    "Algate East 17": 1,
+    "SnowMansion House": 1,
+    "You're a Mean One Mr North Greenwich": 3,
+    "Mulled Hill East": 4,
+    "Once In Royal David's White City": 2,
+    "MistleBow Road": 2,
+    "Bromley-By-MistleBow": 3,
+    "Canary Wharfing in a Winter Wonderland": 2,
+    "Feliz NaviDagenham East 17": 5,
+    "Feliz NaviDagenham Heathway": 5,
+    "Sleigh Nine Belms": 1,
+    "Raydeerners Lane": 5,
+    "Cheshunt Roasting on an Open Fire": 8,
+    "Swiss Roll Cottage": 2,
+    "Shepherd's Bush": 2,
+    "Shepherd's Bush Market": 2,
+    "Scrooge Street": 1,
+    "Myhrrmondsey": 2,
+    "Mhyrrgate": 1,
+    "West Ham": 3,
+    "Pigs in BlankEdgeware": 5,
+    "Elfont & Latymyrrh": 8,
+    "Hollyway Road": 2,
+    "North-Pole-T": 5,
+    "Santa's Grottenham Court Road": 1,
+    "Gold Street": 1,
+    "TufNoel Park": 2,
+    "Fa la la la la la   la la la Ladbroke Grove": 2,
+    "Latimyrrh Road": 2,
+    "Christmas Becontree": 5,
+    "Christ is Holborn": 1,
+    "Green Park The Herald Angels Sing": 1,
+    "Seven Sisters a Swimming": 3,
+    "Ding Dong Merrily on High Barnet": 5,
+    "Ding Dong Merrily on Highgate": 3,
+    "Ding Dong Merrily on Highbury & Islington": 2,
+    "Ding Dong Merrily on High Street Kensington": 1,
+    "Moor Park the Herald Angels Sing": 6,
+    "Northwick Park the Herald Angels Sing": 4,
+    "Wembley Park the Herald Angels Sing": 4,
+    "Chiswick Park the Herald Angels Sing": 3,
+    "Park (the Herald Angels Sing) (Once in) Royal (David's City)": 3,
+    "Stonebridge Park the Herald Angels Sing": 3,
+    "Queen's Park the Herald Angels Sing": 2,
+    "Kilburn Park the Herald Angels Sing": 2,
+    "Ravenscourt Park the Herald Angels Sing": 2,
+    "Canons Park the Herald Angels Sing": 5,
+    "Westbourne Park the Herald Angels Sing": 2,
+    "Hollynd Park": 2,
+    "Wimbledon Park the Herald Angels Sing": 3,
+    "St James Park the Herald Angels Sing": 1,
+    "Hyde Park the Herald Angels Sing Corner": 1,
+    "Mariah CaRegent's Park": 1,
+    "Tufnell Park the Herald Angels Sing": 2,
+    "Woodside Park the Herald Angels Sing": 4,
+    "Finsbury Park the Herald Angels Sing": 2,
+    "Upton Park the Herald Angels Sing": 3,
+    "Elm Park the Herald Angels Sing": 6,
+    "Newbury Park the Herald Angels Sing": 4,
+    "Green Park the Herald Angels Sing": 1,
+    "Ten Lords a LEpping": 6,
+    "Three French Hendons Central":4,
+    "Michael BubLeyton": 3,
+    "Michael BubLeytonstone": 4,
+    "SnOakwood": 5,
+    "Ho Ho HOval": 2,
+    "O Come all Ye FaithfAldgate": 1,
+    "Ghost of Christmas PArsenal": 2,
+    "Ghost of Christmas Yet to Comeden Town": 2,
+    "Tiny Timple": 1,
+    "Grinchsleigh Snowed": 2,
+    "East Grinchsleigh" : 3,
+    "Grinchsleigh Central": 4,
+    "West Grinchsleigh": 4,
+    "Jacob MarlEastcote": 5,
+    "Hounslow East 17": 4,
+    "Jacob MarlEast Acton": 2,
+    "Jacob MarlEast Putney": 3,
+    "Jacob MarlEast Ham": 3,
+    "Preston Snowed": 4,
+    "Goldhawk Snowed": 2,
+    "Pigs in BlankEdgeware Snowed": 1,
+    "Gloucester Snowed": 2,
+    "Caroldonian Snowed": 2,
+    "Blackhorse Snowed": 3,
+    "Walthamsnow Central": 3,
+    "CovAdvent Garden": 1,
+    "TheyDonner Bois": 6
+};
+
+const ChristmasTubeLines = {
+    "Angel": ["N"],
+    "Jingle Bellsize Park": ["N"],
+    "JesEuston": ["N", "V", "Lio"],
+    "Oh Little Town of Bethnal Green": ["Ce"],
+    "Silent Knightsbridge": ["P"],
+    "We Three King's Cross St Pancras": ["M", "N", "P", "Ci", "V", "H"],
+    "Stockingswell": ["N", "V"],
+    "Wreathrow Terminals 2 & 3" : ["P", "E"],
+    "Wreathrow Terminal 4": ["P", "E"],
+    "Wreathrow Terminal 5": ["P", "E"],
+    "Southwarking in the Air": ["J"],
+    "Algate East 17": ["H", "D"],
+    "SnowMansion House": ["Ci", "D"],
+    "You're a Mean One Mr North Greenwich": ["J"],
+    "Mulled Hill East": ["N"],
+    "Once In Royal David's White City": ["Ce"],
+    "MistleBow Road": ["H", "D"],
+    "Bromley-By-MistleBow": ["H", "D"],
+    "Canary Wharfing in a Winter Wonderland": ["V", "E", "DLR"],
+    "Feliz NaviDagenham East 17": ["D"],
+    "Feliz NaviDagenham Heathway": ["D"],
+    "Sleigh Nine Belms": ["N"],
+    "Raydeerners Lane": ["M", "P"],
+    "Swiss Roll Cottage": ["J"],
+    "Shepherd's Bush": ["Ce", "Mi"],
+    "Shepherd's Bush Market": ["Ci", "H"],
+    "Scrooge Street": ["N"],
+    "Myhrrmondsey": ["J"],
+    "Mhyrrgate": ["M", "Ci", "H", "N"],
+    "West Ham": ["J", "H", "D", "DLR"],
+    "Pigs in BlankEdgeware": ["N"],
+    "Elfont & Latymyrrh": ["M"],
+    "Hollyway Road": ["P"],
+    "North-Pole-T": ["Ce"],
+    "Santa's Grottenham Court Road": ["N", "Ce", "E"],
+    "Gold Street": ["N"],
+    "TufNoel Park": ["N"],
+    "Fa la la la la la   la la la Ladbroke Grove": ["Ci", "H"],
+    "Latimyrrh Road": ["Ci", "H"],
+    "Christmas Becontree": ["D"],
+    "Christ is Holborn": ["P", "Ce"],
+    "Green Park The Herald Angels Sing": ["V", "J", "P"],
+    "Seven Sisters a Swimming": ["V", "We"],
+    "Ding Dong Merrily on High Barnet": ["N"],
+    "Ding Dong Merrily on Highgate": ["N"],
+    "Ding Dong Merrily on Highbury & Islington": ["V", "Mi", "Wi"],
+    "Ding Dong Merrily on High Street Kensington": ["Ci", "D"],
+    "Moor Park the Herald Angels Sing": ["M"],
+    "Northwick Park the Herald Angels Sing": ["M"],
+    "Wembley Park the Herald Angels Sing": ["M", "J"],
+    "Chiswick Park the Herald Angels Sing": ["D"],
+    "Park (the Herald Angels Sing) (Once in) Royal (David's City)": ["P"],
+    "Stonebridge Park the Herald Angels Sing": ["B", "Lio"],
+    "Queen's Park the Herald Angels Sing": ["B", "Lio"],
+    "Kilburn Park the Herald Angels Sing": ["B"],
+    "Ravenscourt Park the Herald Angels Sing": ["D"],
+    "Canons Park the Herald Angels Sing": ["J"],
+    "Westbourne Park the Herald Angels Sing": ["Ci", "H"],
+    "Hollynd Park": ["Ce"],
+    "Wimbledon Park the Herald Angels Sing": ["D"],
+    "St James Park the Herald Angels Sing": ["D", "Ci"],
+    "Hyde Park the Herald Angels Sing Corner": ["P"],
+    "Mariah CaRegent's Park": ["B"],
+    "Tufnell Park the Herald Angels Sing": ["N"],
+    "Woodside Park the Herald Angels Sing": ["N"],
+    "Finsbury Park the Herald Angels Sing": ["V", "P"],
+    "Upton Park the Herald Angels Sing": ["H", "D"],
+    "Elm Park the Herald Angels Sing": ["D"],
+    "Newbury Park the Herald Angels Sing": ["Ce"],
+    "Green Park the Herald Angels Sing": ["P", "V", "J"],
+    "Ten Lords a LEpping": ["Ce"],
+    "Three French Hendons Central": ["N"],
+    "Michael BubLeyton": ["Ce"],
+    "Michael BubLeytonstone": ["Ce"],
+    "SnOakwood": ["P"],
+    "Ho Ho HOval": ["N"],
+    "O Come all Ye FaithfAldgate": ["M", "Ci"],
+    "Ghost of Christmas PArsenal": ["P"],
+    "Ghost of Christmas Yet to Comeden Town": ["N"],
+    "Tiny Timple": ["Ci", "D"],
+    "Grinchsleigh Snowed": ["M", "J"],
+    "East Grinchsleigh" : ["N"],
+    "Grinchsleigh Central": ["N"],
+    "West Grinchsleigh": ["N"],
+    "Jacob MarlEastcote": ["M", "P"],
+    "Hounslow East 17": ["P"],
+    "Jacob MarlEast Acton": ["Ce"],
+    "Jacob MarlEast Putney": ["D"],
+    "Jacob MarlEast Ham": ["H", "D"],
+    "Preston Snowed": ["M"],
+    "Goldhawk Snowed": ["Ci", "H"],
+    "Pigs in BlankEdgeware Road": ["B", "Ci", "H", "D"],
+    "Gloucester Snowed": ["D", "Ci", "P"],
+    "Caroldonian Snowed": ["P"],
+    "Blackhorse Snowed": ["V"],
+    "Walthamsnow Central": ["V", "We"],
+    "CovAdvent Garden": ["P"],
+    "TheyDonner Bois": ["Ce"]
+};
+
+const ChristmasDLRZones = {
+    "All Saints": 2,
+    "Little Don(Heron) Quays": 2,
+    "Little Don(South) Quay": 2,
+    "Little Don(West India) Quay": 2,
+    "Jona Lewiesham": 3,
+    "Cutty Sark for You're a Maritime One Mr Greenwich": 3,
+    "You're a Mean One Mr Greenwich": 3,
+    "Once In Royal David's London City Airport": 3,
+    "MistleBow Church": 2,
+    "Auld Langdon Park Syne": 2,
+    "Christmas Pudding Mill Lane": 2,
+    "Beckton Park the Herald Angels Sing": 3,
+    "The First NoWoolwich Arsenal": 4,
+    "Twas the night before christmas and all over the house, not a creature was stirring not even a Custom House for Excel": 3,
+    "Jacob MarlEast India": 3,
+    "Abbey Snowed": 3,
+    "Star Lane": 3,
+    "Devon's Snowed":3,
+    "Elverson Snowed": 3
+};
+
+const ChristmasDLRLines = {
+    "All Saints": ["DLR"],
+    "Little Don(Heron) Quays": ["DLR"],
+    "Little Don(South) Quay": ["DLR"],
+    "Little Don(West India) Quay": ["DLR"],
+    "Jona Lewiesham": ["DLR"],
+    "Cutty Sark for You're a Maritime One Mr Greenwich": ["DLR"],
+    "You're a Mean One Mr Greenwich": ["DLR"],
+    "Once In Royal David's London City Airport": ["DLR"],
+    "MistleBow Church": ["DLR"],
+    "Auld Langdon Park Syne": ["DLR"],
+    "Christmas Pudding Mill Lane": ["DLR"],
+    "Beckton Park the Herald Angels Sing": ["DLR"],
+    "The First NoWoolwich Arsenal": ["DLR"],
+    "Twas the night before christmas and all over the house, not a creature was stirring not even a Custom House for Excel": ["DLR", "E"],
+    "Jacob MarlEast India": ["DLR"],
+    "Abbey Snowed": ["DLR"],
+    "Star Lane": ["DLR"],
+    "Devon's Snowed": ["DLR"],
+    "Elverson Snowed": ["DLR"]
+};
+
+const ChristmasOGZones = {
+    "Turkey Street": 6,
+    "Ho Ho Hoxton": 1,
+    "Little Don(Surrey) Quays": 2,
+    "Eggnogspal Oak": 2,
+    "Ding Dong Merrily on Highams Park the Herald Angels Sing": 4,
+    "Carpenders Park the Herald Angels Sing": 7,
+    "Brondesbury Park the Herald Angels Sing": 2,
+    "Honor Oak Park the Herald Angels Sing": 3,
+    "Bush Hill Park the Herald Angels Sing": 5,
+    "Woodgrange Park the Herald Angels Sing": 4,
+    "Wanstead Park the Herald Angels Sing": 3,
+    "Emerson Park the Herald Angels Sing": 6,
+    "Michael BubLeytonstone High Road": 3,
+    "Michael BubLeyton Midland Road": 3,
+    "VixEnfield Town": 5,
+    "Ghost of Christmas yet to Comeden Road": 2,
+    "Grinchsleigh Snowed and Eggnog": 2,
+    "Kilburn High Snowed": 2,
+    "Wandsworth Snowed": 2,
+    "Queens Snowed Peckham": 2,
+    "Caroldonian Snowed and Barnsbury": 2,
+    "Rectory Snowed": 2,
+    "Walthamsnow Queen's Snowed": 3,
+    "Cheshunt Roasting on an Open Fire": 8
+};
+
+const ChristmasOGLines = {
+    "Turkey Street": ["We"],
+    "Ho Ho Hoxton": ["Wi"],
+    "Little Don(Surrey) Quays": ["Wi"],
+    "Eggnogspal Oak": ["Mi", "Su"],
+    "Ding Dong Merrily on Highams Park the Herald Angels Sing": ["We"],
+    "Carpenders Park the Herald Angels Sing": ["Lio"],
+    "Brondesbury Park the Herald Angels Sing": ["Mi"],
+    "Honor Oak Park the Herald Angels Sing": ["Wi"],
+    "Bush Hill Park the Herald Angels Sing": ["We"],
+    "Woodgrange Park the Herald Angels Sing": ["Su"],
+    "Wanstead Park the Herald Angels Sing": ["Su"],
+    "Emerson Park the Herald Angels Sing": ["Li"],
+    "Michael BubLeytonstone High Road": ["Su"],
+    "Michael BubLeyton Midland Road": ["Su"],
+    "VixEnfield Town": ["We"],
+    "Ghost of Christmas yet to Comeden Road": ["Mi"],
+    "Grinchsleigh Snowed and Eggnog": ["Mi"],
+    "Kilburn High Snowed": ["Lio"],
+    "Wandsworth Snowed": ["Wi"],
+    "Queens Snowed Peckham": ["Wi"],
+    "Caroldonian Snowed and Barnsbury": ["Mi"],
+    "Rectory Snowed": ["We"],
+    "Walthamsnow Queen's Snowed": ["Su"],
+    "Cheshunt Roasting on an Open Fire": ["We"],
+};
+
+const ChristmasELZones = {
+    "Elford": 4,
+    "Manor Park the Herald Angels Sing": 4,
+    "Gidea Park the Herald Angels Sing": 6,
+    "The First NoWoolwich": 4,
+    "Seven Kings": 4,
+    "Maryland": 3,
+    "Twas the night before christmas and all over the house, not a creature was stirring not even a Custom House for Excel": 3,
+};
+
+const ChristmasELLines = {
+    "Elford": ["E"],
+    "Manor Park the Herald Angels Sing": ["E"],
+    "Gidea Park the Herald Angels Sing": ["E"],
+    "The First NoWoolwich": ["E"],
+    "Seven Kings": ["E"],
+    "Maryland": ["E"],
+    "Twas the night before christmas and all over the house, not a creature was stirring not even a Custom House for Excel": ["E", "DLR"],
 };
