@@ -8,6 +8,9 @@ async function generate(){
     let station4 = "";
     let station5 = "";
     
+    let tubeZones = initTubeZones;
+    let tubeLines = initTubeLines;
+    
     
     if (document.getElementById("Xmas").checked == false){
         if (document.getElementById("DLR").value != "NoDLR"){
@@ -56,67 +59,67 @@ async function generate(){
     
     while (sameLine) {
         if (document.getElementById("mode").value == "V Short"){
-            station1 = zone1(stationList, start,end);
+            station1 = zone1(stationList, start,end, tubeZones);
             stationList = remove(stationList, station1);
-            station2 = zone1(stationList, start,end);
+            station2 = zone1(stationList, start,end, tubeZones);
             stationList = remove(stationList, station2);
-            station3 = zone1(stationList, start,end);
+            station3 = zone1(stationList, start,end, tubeZones);
             stationList = remove(stationList, station3);
-            station4 = zone1(stationList, start,end);
+            station4 = zone1(stationList, start,end, tubeZones);
             stationList = remove(stationList, station4);
-            station5 = zone1(stationList,start,end);
+            station5 = zone1(stationList,start,end, tubeZones);
             stationList = remove(stationList, station5);            
         };
         
         if (document.getElementById("mode").value == "Short"){
-            station1 = zone1(stationList, start,end);
+            station1 = zone1(stationList, start,end, tubeZones);
             stationList = remove(stationList, station1);
-            station2 = zone1(stationList, start,end);
+            station2 = zone1(stationList, start,end, tubeZones);
             stationList = remove(stationList, station2);
-            station3 = zone1(stationList, start,end);
+            station3 = zone1(stationList, start,end, tubeZones);
             stationList = remove(stationList, station3);
-            station4 = zone2(stationList);
+            station4 = zone2(stationList, tubeZones);
             stationList = remove(stationList, station4);
-            station5 = zone2(stationList,start,end);
+            station5 = zone2(stationList, tubeZones);
             stationList = remove(stationList, station5);            
         };
         
         if (document.getElementById("mode").value == "Medium"){
-            station1 = zone1(stationList, start,end);
+            station1 = zone1(stationList, start,end, tubeZones);
             stationList = remove(stationList, station1);
-            station2 = zone1(stationList, start,end);
+            station2 = zone1(stationList, start,end, tubeZones);
             stationList = remove(stationList, station2);
-            station3 = zone1or2(stationList, start,end);
+            station3 = zone1or2(stationList, start,end, tubeZones);
             stationList = remove(stationList, station3);
-            station4 = zone2(stationList);
+            station4 = zone2(stationList, tubeZones);
             stationList = remove(stationList, station4);
-            station5 = zone3(stationList);
+            station5 = zone3(stationList, tubeZones);
             stationList = remove(stationList, station5);            
         };
 
         if (document.getElementById("mode").value == "Long"){
-            station1 = zone1(stationList, start,end);
+            station1 = zone1(stationList, start,end, tubeZones);
             stationList = remove(stationList, station1);
-            station2 = zone2(stationList);
+            station2 = zone2(stationList, tubeZones);
             stationList = remove(stationList, station2);
-            station3 = zone3(stationList);
+            station3 = zone3(stationList, tubeZones);
             stationList = remove(stationList, station3);
-            station4 = zone4(stationList);
+            station4 = zone4(stationList, tubeZones);
             stationList = remove(stationList, station4);
-            station5 = zone5(stationList);
+            station5 = zone5(stationList, tubeZones);
             stationList = remove(stationList, station5);            
         };
 
         if (document.getElementById("mode").value == "Madness"){
-            station1 = anyZone(stationList, start,end);
+            station1 = anyZone(stationList, start,end, tubeZones);
             stationList = remove(stationList, station1);
-            station2 = anyZone(stationList, start,end);
+            station2 = anyZone(stationList, start,end, tubeZones);
             stationList = remove(stationList, station2);
-            station3 = anyZone(stationList, start,end);
+            station3 = anyZone(stationList, start,end, tubeZones);
             stationList = remove(stationList, station3);
-            station4 = anyZone(stationList, start,end);
+            station4 = anyZone(stationList, start,end, tubeZones);
             stationList = remove(stationList, station4);
-            station5 = anyZone(stationList,start,end);
+            station5 = anyZone(stationList,start,end, tubeZones);
             stationList = remove(stationList, station5);            
         };
         
@@ -142,7 +145,7 @@ async function generate(){
 
 }
 
-function zone1(stationList, start, end){
+function zone1(stationList, start, end, tubeZones){
     let station = stationList[Math.floor(Math.random()*stationList.length)];
         
     while (tubeZones[station] != 1 || station == start || station == end){
@@ -154,7 +157,7 @@ function zone1(stationList, start, end){
     return station;    
 }
 
-function zone2(stationList){
+function zone2(stationList, tubeZones){
     let station = stationList[Math.floor(Math.random()*stationList.length)];
         
     while (tubeZones[station] != 2){
@@ -167,7 +170,7 @@ function zone2(stationList){
 }
 
 
-function zone3(stationList){
+function zone3(stationList, tubeZones){
     let station = stationList[Math.floor(Math.random()*stationList.length)];
     
     while (tubeZones[station] != 3){
@@ -179,7 +182,7 @@ function zone3(stationList){
     return station;    
 }
 
-function zone4(stationList){
+function zone4(stationList, tubeZones){
     let station = stationList[Math.floor(Math.random()*stationList.length)];
     
     while (tubeZones[station] != 4){
@@ -191,7 +194,7 @@ function zone4(stationList){
     return station;    
 }
 
-function zone5(stationList){
+function zone5(stationList, tubeZones){
     let station = stationList[Math.floor(Math.random()*stationList.length)];
     
     while (tubeZones[station] != 5){
@@ -203,7 +206,7 @@ function zone5(stationList){
     return station;    
 }
 
-function anyZone(stationList, start, end){
+function anyZone(stationList, start, end, tubeZones){
     
     let station = stationList[Math.floor(Math.random()*stationList.length)];
         
@@ -215,7 +218,7 @@ function anyZone(stationList, start, end){
     return station;    
 }
 
-function zone1or2(stationList, start, end){
+function zone1or2(stationList, start, end, tubeZones){
     let station = stationList[Math.floor(Math.random()*stationList.length)];
         
     while (tubeZones[station] > 2 || station == start || station == end){
@@ -271,8 +274,7 @@ async function loading(stationList,ms,id, station){
 }
 
 
-
-var tubeZones = {"Acton Town" : 3,
+const initTubeZones = {"Acton Town" : 3,
 "Aldgate": 1,
 "Aldgate East" : 1,
 "Alperton" : 4,
@@ -543,7 +545,7 @@ var tubeZones = {"Acton Town" : 3,
 "Nine Elms" : 1,
 };
 
-var tubeLines = {"Acton Town" : ["D","P"],
+const initTubeLines = {"Acton Town" : ["D","P"],
 "Aldgate": ["M","Ci"],
 "Aldgate East" : ["H", "D"],
 "Alperton" : ["P"],
@@ -1182,7 +1184,7 @@ const ChristmasTubeZones = {
     "Elm Park the Herald Angels Sing": 6,
     "Newbury Park the Herald Angels Sing": 4,
     "Green Park the Herald Angels Sing": 1,
-    "Ten Lords a LEpping": 6,
+    "Epping into Christmas": 6,
     "Three French Hendons Central":4,
     "Michael BubLeyton": 3,
     "Michael BubLeytonstone": 4,
@@ -1209,7 +1211,17 @@ const ChristmasTubeZones = {
     "Blackhorse Snowed": 3,
     "Walthamsnow Central": 3,
     "CovAdvent Garden": 1,
-    "TheyDonner Bois": 6
+    "TheyDonner Bois": 6,
+    "StArchway": 3,
+    "Whambley Central": 4,
+    "North Whambley": 4,
+    "Whambley Park": 4,
+    "Grinch Hill": 4,
+    "Putney Bridge in a Pear Tree": 2,
+    "JesEuston Square": 1,
+    "Santa's Grottenham Hale": 3,
+    "Sleighswater": 1,
+    "Vaux the Halls with Boughs of Holly": 2
 };
 
 const ChristmasTubeLines = {
@@ -1283,7 +1295,7 @@ const ChristmasTubeLines = {
     "Elm Park the Herald Angels Sing": ["D"],
     "Newbury Park the Herald Angels Sing": ["Ce"],
     "Green Park the Herald Angels Sing": ["P", "V", "J"],
-    "Ten Lords a LEpping": ["Ce"],
+    "Epping into Christmas": ["Ce"],
     "Three French Hendons Central": ["N"],
     "Michael BubLeyton": ["Ce"],
     "Michael BubLeytonstone": ["Ce"],
@@ -1310,7 +1322,17 @@ const ChristmasTubeLines = {
     "Blackhorse Snowed": ["V"],
     "Walthamsnow Central": ["V", "We"],
     "CovAdvent Garden": ["P"],
-    "TheyDonner Bois": ["Ce"]
+    "TheyDonner Bois": ["Ce"],
+    "StArchway": ["N"],
+    "Whambley Central": ["B"],
+    "North Whambley": ["B"],
+    "Whambley Park": ["J", "M"],
+    "Grinch Hill": ["Ce"],
+    "Putney Bridge in a Pear Tree": ["D"],
+    "JesEuston Square": ["Ce", "M", "H"],
+    "Santa's Grottenham Hale": ["V"],
+    "Sleighswater": ["Ci","D"],
+    "Vaux the Halls with Boughs of Holly": ["V"]
 };
 
 const ChristmasDLRZones = {
@@ -1381,7 +1403,8 @@ const ChristmasOGZones = {
     "Caroldonian Snowed and Barnsbury": 2,
     "Rectory Snowed": 2,
     "Walthamsnow Queen's Snowed": 3,
-    "Cheshunt Roasting on an Open Fire": 8
+    "Cheshunt Roasting on an Open Fire": 8,
+    "South Santa's Grottenham": 3
 };
 
 const ChristmasOGLines = {
@@ -1409,6 +1432,7 @@ const ChristmasOGLines = {
     "Rectory Snowed": ["We"],
     "Walthamsnow Queen's Snowed": ["Su"],
     "Cheshunt Roasting on an Open Fire": ["We"],
+    "South Santa's Grottenham": ["Su"]
 };
 
 const ChristmasELZones = {
